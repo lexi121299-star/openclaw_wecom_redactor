@@ -1,0 +1,45 @@
+{
+  "id": "wecom-redactor",
+  "name": "WeCom Redactor",
+  "description": "Sanitize WeCom customer messages before OpenClaw agents see them and guard outbound replies.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "channelIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["openclaw-weixin", "wecom"]
+      },
+      "restoreAllowedTypes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["phone", "email", "cn_id", "bank_card", "custom"]
+        },
+        "default": ["phone", "email"]
+      },
+      "blockOutboundLeaks": {
+        "type": "boolean",
+        "default": true
+      },
+      "customPatterns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "pattern"],
+          "properties": {
+            "type": { "type": "string" },
+            "pattern": { "type": "string" },
+            "flags": { "type": "string", "default": "g" },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "default": []
+      }
+    }
+  }
+}
+

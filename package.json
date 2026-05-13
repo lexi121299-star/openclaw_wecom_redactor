@@ -1,0 +1,58 @@
+{
+  "name": "openclaw-wecom-redactor",
+  "version": "0.1.0",
+  "description": "Sensitive-data redaction and egress guard for OpenClaw WeCom agents.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./openclaw": "./src/openclaw/index.js"
+  },
+  "files": [
+    "src",
+    "hooks",
+    "docs",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "npm run test:syntax",
+    "test:syntax": "find src scripts test examples -type f \\( -name '*.js' -o -name '*.mjs' \\) -print0 | xargs -0 -n1 node -c",
+    "test": "npm run test:syntax && node --test",
+    "example": "node examples/redact-message.mjs",
+    "redactor:selfcheck": "node ./scripts/redactor-selfcheck.mjs"
+  },
+  "keywords": [
+    "openclaw",
+    "wecom",
+    "enterprise-wechat",
+    "redaction",
+    "pii",
+    "privacy",
+    "agent-security"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./src/openclaw/index.js"
+    ],
+    "hooks": {
+      "wecom-sanitize-inbound": "./hooks/wecom-sanitize-inbound",
+      "wecom-audit-outbound": "./hooks/wecom-audit-outbound"
+    },
+    "install": {
+      "defaultChoice": "npm",
+      "npmSpec": "openclaw-wecom-redactor",
+      "minHostVersion": ">=2026.3.22"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
