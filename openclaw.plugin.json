@@ -10,7 +10,7 @@
       "channelIds": {
         "type": "array",
         "items": { "type": "string" },
-        "default": ["openclaw-weixin", "wecom"]
+        "default": ["wecom"]
       },
       "restoreAllowedTypes": {
         "type": "array",
@@ -23,6 +23,20 @@
       "blockOutboundLeaks": {
         "type": "boolean",
         "default": true
+      },
+      "textFields": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["BodyForAgent", "Body", "BodyStripped"]
+      },
+      "blockToolLeaks": {
+        "type": "boolean",
+        "default": false
+      },
+      "toolGuardNames": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["wecom_mcp"]
       },
       "customPatterns": {
         "type": "array",
@@ -42,4 +56,3 @@
     }
   }
 }
-

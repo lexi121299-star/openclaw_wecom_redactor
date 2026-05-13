@@ -18,6 +18,7 @@
     "src",
     "hooks",
     "docs",
+    "scripts",
     "openclaw.plugin.json",
     "README.md",
     "LICENSE"
@@ -49,7 +50,15 @@
     "install": {
       "defaultChoice": "npm",
       "npmSpec": "openclaw-wecom-redactor",
-      "minHostVersion": ">=2026.3.22"
+      "minHostVersion": ">=2026.5.4"
+    }
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.5.4"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
     }
   },
   "engines": {

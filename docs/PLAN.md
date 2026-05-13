@@ -22,9 +22,9 @@
 
 ## Phase 2: OpenClaw integration
 
-- Verify exact OpenClaw hook contracts against a local OpenClaw instance.
-- Sanitize inbound WeCom messages before prompt/context construction.
-- Add an egress guard before WeCom outbound send.
+- Verify exact OpenClaw hook contracts against OpenClaw `2026.5.4`.
+- Sanitize inbound WeCom messages in `reply_dispatch` before default agent dispatch continues.
+- Add an egress guard through `message_sending` before WeCom outbound send.
 - Add plugin config for channel allowlist, restore policy, and audit destination.
 
 ## Phase 3: Persistence and audit
@@ -61,4 +61,3 @@
 - Should raw token maps be stored locally, in the customer DB, or in a separate trust DB?
 - What exact field classes matter for Yelopack first: phone, address, customer name, order number, price, contract, invoice, or all of them?
 - Which outbound placeholders are allowed to restore automatically, and which need human approval?
-

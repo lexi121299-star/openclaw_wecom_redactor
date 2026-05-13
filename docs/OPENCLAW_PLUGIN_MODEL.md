@@ -76,7 +76,19 @@ The first supported runtime target should be:
 
 - OpenClaw plugin loading via `openclaw.plugin.json` and `package.json#openclaw.extensions`
 - WeCom channel id `wecom`
-- WeChat/OpenClaw official channel id `openclaw-weixin` as a secondary target
+- OpenClaw `2026.5.4`
+- `@wecom/wecom-openclaw-plugin` `2026.5.7`, plugin id `wecom-openclaw-plugin`
+
+## Runtime hooks
+
+For OpenClaw `2026.5.4`, the primary native-plugin lifecycle hooks are:
+
+- `reply_dispatch`: mutate the mutable dispatch context before the default agent path runs. This is where inbound WeCom `BodyForAgent` is sanitized.
+- `message_sending`: modify or cancel outbound messages before channel delivery. This is where placeholder restore and fresh-leak blocking run.
+- `message_sent`: audit delivered content.
+- `before_tool_call`: optional action guard for tools such as `wecom_mcp`.
+
+`message_received` is useful for observation, but it is a void hook and should not be treated as the security boundary for inbound redaction.
 
 ## What makes it GitHub-reusable
 
@@ -87,4 +99,3 @@ The first supported runtime target should be:
 - Node built-in tests with no heavy dependency install.
 - CI that runs syntax checks and tests.
 - Roadmap that separates MVP, OpenClaw integration, storage, audit, and action guard.
-

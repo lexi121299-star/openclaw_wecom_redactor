@@ -33,7 +33,22 @@ The important difference is that this package should not replace a WeCom channel
 - Produce stable placeholders like `[[PII_PHONE_1]]`.
 - Return a token map for controlled restore.
 - Guard outbound replies by restoring only allowed placeholders and blocking fresh leaks.
-- Provide an OpenClaw-oriented plugin skeleton and hook handlers.
+- Provide an OpenClaw `2026.5.4` native plugin adapter.
+
+## OpenClaw runtime alignment
+
+This repository is currently aligned against:
+
+- OpenClaw `2026.5.4`
+- `@wecom/wecom-openclaw-plugin` `2026.5.7`
+- WeCom channel id `wecom`
+
+Lifecycle hooks used:
+
+- `reply_dispatch` sanitizes mutable inbound `BodyForAgent` before the default agent path continues.
+- `message_sending` restores approved placeholders or cancels unsafe outbound messages.
+- `message_sent` audits delivered content.
+- `before_tool_call` optionally blocks sensitive tool parameters.
 
 ## Repository layout
 
@@ -70,6 +85,31 @@ Run the package selfcheck:
 
 ```bash
 npm run redactor:selfcheck
+```
+
+## OpenClaw config example
+
+```json
+{
+  "plugins": {
+    "allow": ["wecom-openclaw-plugin", "wecom-redactor"],
+    "entries": {
+      "wecom-openclaw-plugin": {
+        "enabled": true,
+        "config": {}
+      },
+      "wecom-redactor": {
+        "enabled": true,
+        "config": {
+          "channelIds": ["wecom"],
+          "restoreAllowedTypes": ["phone", "email"],
+          "blockOutboundLeaks": true,
+          "blockToolLeaks": false
+        }
+      }
+    }
+  }
+}
 ```
 
 ## Example
