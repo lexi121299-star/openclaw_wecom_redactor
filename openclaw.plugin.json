@@ -1,5 +1,8 @@
 {
   "id": "wecom-redactor",
+  "activation": {
+    "onStartup": true
+  },
   "name": "WeCom Redactor",
   "description": "Sanitize WeCom customer messages before OpenClaw agents see them and guard outbound replies.",
   "version": "0.1.0",
@@ -27,7 +30,28 @@
       "textFields": {
         "type": "array",
         "items": { "type": "string" },
-        "default": ["BodyForAgent", "Body", "BodyStripped"]
+        "default": [
+          "BodyForAgent",
+          "Body",
+          "BodyStripped",
+          "CommandBody",
+          "RawBody",
+          "Text",
+          "Content",
+          "Message"
+        ]
+      },
+      "auditRawValues": {
+        "type": "boolean",
+        "default": true
+      },
+      "auditIncludeRawText": {
+        "type": "boolean",
+        "default": false
+      },
+      "auditLogPath": {
+        "type": "string",
+        "default": "~/.openclaw/wecom-redactor/audit.jsonl"
       },
       "blockToolLeaks": {
         "type": "boolean",
@@ -52,6 +76,37 @@
           }
         },
         "default": []
+      },
+      "toolRestorePolicies": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["toolName", "fieldPaths"],
+          "properties": {
+            "toolName": { "type": "string" },
+            "fieldPaths": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "restoreAllowedTypes": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "default": [
+          {
+            "toolName": "create_customer",
+            "fieldPaths": [
+              "profile.phone",
+              "profile.email",
+              "args.profile.phone",
+              "args.profile.email"
+            ],
+            "restoreAllowedTypes": ["phone", "email"]
+          }
+        ]
       }
     }
   }

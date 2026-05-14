@@ -9,3 +9,7 @@ export {
   createInMemoryTokenVault,
 } from "./core/token-vault.js";
 
+export {
+  appendJsonlAuditRecord,
+  resolveAuditLogPath,
+} from "./audit/jsonl-audit.js";
